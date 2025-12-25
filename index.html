@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Biology Paper-2 Mock Test - Part 2</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #e3f2fd; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #0d47a1, #1e88e5); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #bbdefb; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #90caf9; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #0d47a1; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #e3f2fd; border-color: #0d47a1; }
+        #submit-btn { width: 100%; padding: 15px; background: #0d47a1; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #0d47a1; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #0d47a1; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Biology Paper-2: Part 2</h1>
+        <p>Cell Division & Tissues - Application Questions (Bilingual)</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #0d47a1; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Test / ఫలితాలు సమర్పించండి</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2 style="color: #0d47a1;">Test Results / ఫలితాలు</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test / మళ్ళీ వ్రాయండి</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. Which type of cell division helps in repairing a wound in the skin? | చర్మంపై గాయాలను నయం చేయడానికి ఏ రకమైన కణ విభజన సహాయపడుతుంది?", options: ["Meiosis | క్షయకరణ విభజన", "Mitosis | సమ విభజన", "Amitosis | అసమ విభజన", "None of these | ఏదీ కాదు"], correct: 1 },
+        { q: "2. Crossing over of genetic material occurs during which stage? | జన్యు పదార్థం మార్పిడి (Crossing over) ఏ దశలో జరుగుతుంది?", options: ["Prophase of Mitosis | సమవిభజన ప్రథమ దశ", "Prophase-I of Meiosis | క్షయకరణ విభజన ప్రథమ దశ-I", "Metaphase | మధ్యస్థ దశ", "Anaphase | చలన దశ"], correct: 1 },
+        { q: "3. If a parent cell has 46 chromosomes, how many will be in daughter cells after Meiosis? | మాతృకణంలో 46 క్రోమోజోములు ఉంటే, క్షయకరణ విభజన తర్వాత పిల్ల కణాలలో ఎన్ని ఉంటాయి?", options: ["46", "92", "23 | 23", "0"], correct: 2 },
+        { q: "4. Which plant tissue is responsible for increase in girth (diameter) of a stem? | కాండం యొక్క లావు (వ్యాసం) పెరగడానికి కారణమైన వృక్ష కణజాలం ఏది?", options: ["Apical Meristem | అగ్ర విభజ్య కణజాలం", "Lateral Meristem | పార్శ్వ విభజ్య కణజాలం", "Intercalary Meristem | అంతర విభజ్య కణజాలం", "Parenchyma | మృదు కణజాలం"], correct: 1 },
+        { q: "5. Coconut husk (fibers) is made up of which tissue? | కొబ్బరి పీచు ఏ కణజాలంతో నిర్మితమై ఉంటుంది?", options: ["Parenchyma | మృదు కణజాలం", "Collenchyma | స్థూలకోణ కణజాలం", "Sclerenchyma | దృఢ కణజాలం", "Xylem | దారువు"], correct: 2 },
+        { q: "6. Which tissue transports water and minerals from roots to leaves? | వేర్ల నుండి ఆకులకు నీరు మరియు ఖనిజాలను రవాణా చేసే కణజాలం ఏది?", options: ["Phloem | పోషక కణజాలం", "Xylem | దారువు", "Epidermis | బాహ్య చర్మం", "Cortex | వల్కలం"], correct: 1 },
+        { q: "7. The cells that help in blood clotting are: | రక్తం గడ్డకట్టడానికి సహాయపడే కణాలు ఏవి?", options: ["Red Blood Cells | ఎర్ర రక్త కణాలు", "White Blood Cells | తెల్ల రక్త కణాలు", "Platelets | రక్త ఫలకికలు", "Nerve Cells | నాడీ కణాలు"], correct: 2 },
+        { q: "8. Which animal tissue connects muscle to bone? | కండరాన్ని ఎముకతో కలిపే జంతు కణజాలం ఏది?", options: ["Ligament | స్నాయు బంధనం", "Tendon | స్నాయువు", "Cartilage | మృదులాస్థి", "Adipose | అడిపోజ్"], correct: 1 },
+        { q: "9. Identify the tissue that stores fat in our body. | మన శరీరంలో కొవ్వును నిల్వ చేసే కణజాలాన్ని గుర్తించండి.", options: ["Areolar | ఏరియోలార్", "Adipose | అడిపోజ్", "Bone | ఎముక", "Blood | రక్తం"], correct: 1 },
+        { q: "10. In which stage of Mitosis do chromosomes align at the equator? | సమవిభజనలోని ఏ దశలో క్రోమోజోములు మధ్య ఫలకంపై వరుసగా అమర్చబడతాయి?", options: ["Prophase | ప్రథమ దశ", "Metaphase | మధ్యస్థ దశ", "Anaphase | చలన దశ", "Telophase | అంత్య దశ"], correct: 1 },
+        { q: "11. Sieve tubes and Companion cells are found in: | చాలనీ నాళాలు మరియు సహకణాల ఏ కణజాలంలో కనిపిస్తాయి?", options: ["Xylem | దారువు", "Phloem | పోషక కణజాలం", "Collenchyma | స్థూలకోణ కణజాలం", "Epidermis | బాహ్య చర్మం"], correct: 1 },
+        { q: "12. Which tissue provides mechanical support and flexibility to young stems? | లేత కాండాలకు యాంత్రిక బలాన్ని మరియు వంగే గుణాన్ని ఇచ్చేది?", options: ["Parenchyma | మృదు కణజాలం", "Collenchyma | స్థూలకోణ కణజాలం", "Sclerenchyma | దృఢ కణజాలం", "Aerenchyma | వాయుగత కణజాలం"], correct: 1 },
+        { q: "13. Bone-forming cells are called: | ఎముకను నిర్మించే కణాలను ఏమంటారు?", options: ["Chondrocytes | కాండ్రోసైట్స్", "Osteocytes | ఆస్టియోసైట్స్", "Erythrocytes | ఎరిత్రోసైట్స్", "Lymphocytes | లింఫోసైట్స్"], correct: 1 },
+        { q: "14. Which tissue lines the inner surface of lungs and blood vessels? | ఊపిరితిత్తుల లోపలి తలాన్ని మరియు రక్త నాళాలను ఆవరించి ఉండేది?", options: ["Squamous Epithelium | శల్కల ఉపకళా కణజాలం", "Ciliated Epithelium | రోమభ ఉపకళా కణజాలం", "Columnar Epithelium | స్తంభాకార ఉపకళా కణజాలం", "Nervous Tissue | నాడీ కణజాలం"], correct: 0 },
+        { q: "15. Guard cells and Stomata are parts of: | రక్షక కణాలు మరియు పత్రరంధ్రాలు దేనిలో భాగాలు?", options: ["Ground tissue | సంధాయక కణజాలం", "Dermal tissue | బాహ్యచర్మ కణజాలం", "Vascular tissue | ప్రసరణ కణజాలం", "Meristematic tissue | విభజ్య కణజాలం"], correct: 1 },
+        { q: "16. In Meiosis, the number of divisions is: | క్షయకరణ విభజనలో జరిగే విభజనల సంఖ్య:", options: ["One division | ఒక విభజన", "Two successive divisions | రెండు వరుస విభజనలు", "Three divisions | మూడు విభజనలు", "No division | విభజన ఉండదు"], correct: 1 },
+        { q: "17. Nodes of Ranvier are associated with which cells? | రాన్వియర్ కణుపులు ఏ కణాలతో సంబంధం కలిగి ఉంటాయి?", options: ["Muscle cells | కండర కణాలు", "Nerve cells | నాడీ కణాలు", "Bone cells | ఎముక కణాలు", "Blood cells | రక్త కణాలు"], correct: 1 },
+        { q: "18. Which muscles are involuntary and lack striations? | ఏ కండరాలు అనియంత్రితంగా ఉండి, చారలు లేకుండా ఉంటాయి?", options: ["Striated muscles | చారల కండరాలు", "Smooth muscles | నునుపు కండరాలు", "Cardiac muscles | హృదయ కండరాలు", "Skeletal muscles | అస్థి కండరాలు"], correct: 1 },
+        { q: "19. Dead cells with thick lignified walls are found in: | లిగ్నిన్ తో మందమైన గోడలు కలిగి ఉండే నిర్జీవ కణాలు ఏవి?", options: ["Parenchyma | మృదు కణజాలం", "Sclerenchyma | దృఢ కణజాలం", "Collenchyma | స్థూలకోణ కణజాలం", "Chlorenchyma | హరిత కణజాలం"], correct: 1 },
+        { q: "20. Intercalated discs are a unique feature of: | ఇంటర్ కాలేటెడ్ డిస్క్ లు ఏ కండరాల ప్రత్యేక లక్షణం?", options: ["Smooth muscle | నునుపు కండరాలు", "Skeletal muscle | అస్థి కండరాలు", "Cardiac muscle | హృదయ కండరాలు", "Voluntary muscle | నియంత్రిత కండరాలు"], correct: 2 },
+        { q: "21. Aerenchyma helps aquatic plants in: | వాయుగత కణజాలం (Aerenchyma) నీటి మొక్కలకు ఎలా సహాయపడుతుంది?", options: ["Photosynthesis | కిరణజన్య సంయోగక్రియ", "Buoyancy/Floating | నీటిపై తేలడానికి", "Storage of food | ఆహార నిల్వకు", "Water transport | నీటి రవాణాకు"], correct: 1 },
+        { q: "22. The structural and functional unit of Nervous system is: | నాడీ వ్యవస్థ యొక్క నిర్మాణాత్మక మరియు క్రియాత్మక ప్రమాణం:", options: ["Nephron | నెఫ్రాన్", "Neuron | న్యూరాన్ (నాడీ కణం)", "Alveoli | అల్వియోలీ", "Sarcomere | సార్కోమీర్"], correct: 1 },
+        { q: "23. Which part of the neuron receives signals? | న్యూరాన్ లోని ఏ భాగం సంకేతాలను స్వీకరిస్తుంది?", options: ["Axon | ఆక్సాన్", "Dendrites | డెండ్రైట్స్", "Cell body | కణదేహం", "Myelin sheath | మైలిన్ త్వచం"], correct: 1 },
+        { q: "24. Ciliated epithelium helps in: | రోమభ ఉపకళా కణజాలం దేనికి సహాయపడుతుంది?", options: ["Secretion of wax | మైనం స్రవించడానికి", "Movement of mucus or eggs | శ్లేష్మం లేదా అండాల కదలికకు", "Absorption of food | ఆహార శోషణకు", "Protection from injury | గాయం నుండి రక్షణకు"], correct: 1 },
+        { q: "25. Which type of division occurs in germ cells for gamete formation? | బీజ కణాలలో ప్రత్యుత్పత్తి కణాల ఉత్పత్తి కోసం ఏ విభజన జరుగుతుంది?", options: ["Mitosis | సమ విభజన", "Meiosis | క్షయకరణ విభజన", "Binary fission | ద్విధా విచ్ఛిత్తి", "Budding | కోరకీభవనం"], correct: 1 },
+        { q: "26. Xylem parenchyma is responsible for: | దారు మృదు కణజాలం దేనికి ఉపయోగపడుతుంది?", options: ["Transport of water | నీటి రవాణా", "Lateral conduction and storage | పార్శ్వ రవాణా మరియు ఆహార నిల్వ", "Providing strength | బలాన్ని ఇవ్వడం", "Transport of food | ఆహార రవాణా"], correct: 1 },
+        { q: "27. Ligament connects: | స్నాయు బంధనం (Ligament) దేనిని కలుపుతుంది?", options: ["Muscle to Bone | కండరాన్ని ఎముకతో", "Bone to Bone | ఎముకను ఎముకతో", "Skin to Muscle | చర్మాన్ని కండరంతో", "Nerve to Muscle | నాడీని కండరంతో"], correct: 1 },
+        { q: "28. Red color of blood is due to: | రక్తం ఎరుపు రంగులో ఉండటానికి కారణం:", options: ["WBC", "Hemoglobin in RBC | ఎర్ర రక్త కణాలలోని హిమోగ్లోబిన్", "Plasma | ప్లాస్మా", "Platelets | రక్త ఫలకికలు"], correct: 1 },
+        { q: "29. Cell division that results in 4 daughter cells is: | విభజన చివరలో 4 పిల్ల కణాలు ఏర్పడే ప్రక్రియ:", options: ["Mitosis | సమ విభజన", "Meiosis | క్షయకరణ విభజన", "Amitosis | అసమ విభజన", "Budding | కోరకీభవనం"], correct: 1 },
+        { q: "30. Epidermis with waxy cuticle helps in: | మైనం వంటి పొర (Cuticle) ఉన్న బాహ్య చర్మం దేనికి తోడ్పడుతుంది?", options: ["Absorption of water | నీటి శోషణకు", "Prevention of water loss | నీటి నష్టాన్ని నివారించడానికి", "Photosynthesis | కిరణజన్య సంయోగక్రియకు", "Respiration | శ్వాసక్రియకు"], correct: 1 }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Question ${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30 / మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
